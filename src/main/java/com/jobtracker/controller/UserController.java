@@ -1,6 +1,8 @@
 // controller/UserController.java
 package com.jobtracker.controller;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import com.jobtracker.dto.LoginRequestDTO;
 import com.jobtracker.dto.LoginResponseDTO;
 import com.jobtracker.dto.RegisterRequestDTO;
@@ -20,12 +22,13 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public UserResponseDTO register(@RequestBody RegisterRequestDTO requestDTO) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponseDTO register(@Valid @RequestBody RegisterRequestDTO requestDTO) {
         return userService.register(requestDTO);
     }
 
     @PostMapping("/login")
-    public LoginResponseDTO login(@RequestBody LoginRequestDTO requestDTO) {
+    public LoginResponseDTO login(@Valid @RequestBody LoginRequestDTO requestDTO) {
         return userService.login(requestDTO);
     }
 }
