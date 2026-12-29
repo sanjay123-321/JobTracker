@@ -1,6 +1,8 @@
 package com.jobtracker.controller;
 
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import com.jobtracker.dto.JobApplicationRequestDTO;
 import com.jobtracker.dto.JobApplicationResponseDTO;
 import com.jobtracker.model.User;
@@ -35,18 +37,20 @@ public class JobApplicationController {
     }
 
     @PostMapping
-    public JobApplicationResponseDTO create(@RequestBody JobApplicationRequestDTO newApp){
+    @ResponseStatus(HttpStatus.CREATED)
+    public JobApplicationResponseDTO create(@Valid @RequestBody JobApplicationRequestDTO newApp){
         User currentUser = userService.getCurrentUser();
         return jobApplicationService.createJobApplication(newApp,currentUser);
     }
 
     @PutMapping("/{id}")
-    public JobApplicationResponseDTO update(@PathVariable Long id,@RequestBody JobApplicationRequestDTO updatedApp){
+    public JobApplicationResponseDTO update(@PathVariable Long id,@Valid @RequestBody JobApplicationRequestDTO updatedApp){
         User currentUser = userService.getCurrentUser();
         return jobApplicationService.updateJobApplication(id,updatedApp,currentUser);
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id){
         User currentUser = userService.getCurrentUser();
         jobApplicationService.deleteJobApplication(id,currentUser);
